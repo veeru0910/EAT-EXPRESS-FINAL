@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#1E1E1E;
+    color:white;
+    text-align:center;
+}
+
+.container{
+    margin-top:100px;
+}
+
+input{
+    display:block;
+    margin:10px auto;
+    padding:10px;
+    width:250px;
+}
+
+button{
+    padding:10px 20px;
+    background:orange;
+    color:black;
+    border:none;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>User Login</h2>
+
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <p>Don't have account? <a href="signup.html">Signup</a></p>
+</div>
+
+<script>
+async function login(){
+
+    const email = document.getElementById("email").value.trim().toLowerCase();
+    const password = document.getElementById("password").value.trim();
+
+    try {
+        const res = await fetch("http://localhost:5500/api/users/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        const data = await res.json();
+
+        if(res.ok){
+
+            // ✅ SAVE TOKEN
+            localStorage.setItem("token", data.token);
+            localStorage.setItem("userId", data.userId);
+
+            alert("Login successful ✅");
+
+            // 🔥 REDIRECT TO HOME PAGE
+            window.location.href = "../index.html";
+
+        } else {
+            alert(data.message);
+        }
+
+    } catch (error) {
+        console.error("Login Error:", error);
+        alert("Server error");
+    }
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Orders</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #1E1E1E;
+    color: white;
+}
+
+.header {
+    background: orange;
+    padding: 15px;
+    text-align: center;
+    color: black;
+    font-weight: bold;
+}
+
+.container {
+    padding: 20px;
+}
+
+.order-card {
+    background: #2C2C2C;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+}
+
+.order-card h3 {
+    color: orange;
+    margin: 0;
+}
+
+.item {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.total {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+.status {
+    color: #00FF7F;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">My Orders 📦</div>
+
+<div class="container" id="ordersContainer"></div>
+
+<script>
+
+// 🔥 CHECK LOGIN
+const token = localStorage.getItem("token");
+
+if(!token){
+    alert("Please login first");
+    window.location.href = "user/login.html";
+}
+
+async function loadOrders(){
+
+    const res = await fetch("http://localhost:5500/api/orders/user", {
+        headers: {
+            "Authorization": token
+        }
+    });
+
+    const orders = await res.json();
+
+    const container = document.getElementById("ordersContainer");
+
+    if(orders.length === 0){
+        container.innerHTML = "<p>No orders found</p>";
+        return;
+    }
+
+    orders.forEach(order => {
+
+        let itemsHTML = "";
+
+        order.items.forEach(item => {
+            itemsHTML += `<div class="item">${item.name} - ₹${item.price} x ${item.quantity}</div>`;
+        });
+
+        const div = document.createElement("div");
+        div.className = "order-card";
+
+        div.innerHTML = `
+            <h3>Order ID: ${order._id}</h3>
+            ${itemsHTML}
+            <div class="total">Total: ₹${order.total}</div>
+            <div class="status">Status: ${order.status}</div>
+        `;
+
+        container.appendChild(div);
+    });
+}
+
+loadOrders();
+
+</script>
+
+</body>
+</html>

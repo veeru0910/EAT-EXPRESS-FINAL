@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Andhra Cravings</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.4); /* dark overlay */
+    z-index:-1;
+}
+
+/* HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+    color:#ff5200;
+}
+
+.search{
+    width:320px;
+    padding:8px 12px;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.auth a{
+    text-decoration:none;
+    font-weight:bold;
+    color:white;
+    margin:0 5px;
+    padding:7px 15px;
+    border-radius:6px;
+    display:inline-block;
+}
+
+.auth a:nth-child(1){ background:#ff5200; }
+.auth a:nth-child(2){ background:#28a745; }
+.auth a:nth-child(3){ background:#007bff; }
+.auth a:nth-child(4){ background:#6c757d; }
+
+.cart-icon{
+    position:fixed;
+    top:20px;
+    right:20px;
+    color:white;
+    padding:5px 10px;
+    border-radius:25px;
+    font-size:15px;
+    background:#ff5200;
+}
+
+/* CATEGORY SECTION */
+.category-container{
+    background:linear-gradient(135deg, #fff5e6, #ffe0cc);
+    margin:25px;
+    padding:20px;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.category-slider{
+    display:flex;
+    gap:40px;
+    width:max-content;
+    animation:scroll 15s linear infinite;
+}
+
+.category-slider:hover{
+    animation-play-state:paused;
+}
+
+.category{
+    text-align:center;
+    min-width:120px;
+    cursor:pointer;
+}
+
+.category img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.category p{
+    margin-top:10px;
+    font-weight:bold;
+}
+
+@keyframes scroll{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-50%); }
+}
+
+/* SECTIONS & CARDS */
+.section{
+    padding:30px;
+}
+
+.section h2{
+    color:#333;
+    margin-bottom:20px;
+}
+
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+}
+
+.card{
+    background:white;
+    width:250px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    padding-bottom:10px;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+}
+
+.card h3, .card p, .card h4{
+    padding:10px;
+    font-weight:bold;
+    color:#333;
+}
+
+/* ⭐ Rating Button */
+.rate-btn{
+    padding:6px 12px;
+    background:#ff5200;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+.rate-btn:hover{
+    background:#e64a00;
+}
+/* FOOTER */
+.footer{
+    background:#222;
+    color:white;
+    padding:40px 20px 10px;
+    margin-top:40px;
+}
+
+.footer-container{
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:30px;
+}
+
+.footer-box{
+    max-width:250px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+    color:#ff5200;
+}
+
+.footer-box p{
+    margin:8px 0;
+    font-size:14px;
+}
+
+.footer-box a{
+    text-decoration:none;
+    color:white;
+}
+
+.footer-box a:hover{
+    color:#ff5200;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:20px;
+    padding-top:15px;
+    border-top:1px solid #444;
+    font-size:14px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">Andhra Cravings</div>
+
+    <input type="text" placeholder="Search Restaurants..." class="search" id="searchInput" onkeyup="searchItems()">
+
+    <div class="auth">
+        <a href="user/login.html">Login</a>
+        
+        <a href="user/signup.html">Signup</a>
+
+        <a href="vendor/vendor-login.html">Vendor Login</a>
+        <a href="vendor/vendor-register.html">Become a Vendor</a>
+    </div><br>
+
+    <div class="cart-icon">
+        <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+    </div>
+</header>
+
+<!-- CATEGORY SECTION -->
+<div class="category-container">
+    <div class="category-slider">
+        <div class="category"><img src="images/bonda.webp"><p>Bonda</p></div>
+        <div class="category"><img src="images/dosa1.jpg"><p>Dosa</p></div>
+        <div class="category"><img src="images/idli.jpg"><p>Idli</p></div>
+        <div class="category"><img src="images/juice.jpg"><p>Juice</p></div>
+        <div class="category"><img src="images/poha.jpg"><p>Poha</p></div>
+        <div class="category"><img src="images/desserts.jpg"><p>Desserts</p></div>
+
+        <div class="category"><img src="images/bonda.webp"><p>Bonda</p></div>
+        <div class="category"><img src="images/dosa1.jpg"><p>Dosa</p></div>
+        <div class="category"><img src="images/idli.jpg"><p>Idli</p></div>
+        <div class="category"><img src="images/juice.jpg"><p>Juice</p></div>
+    </div>
+</div>
+
+<section class="section">
+    <h2>Best Food Items Near KAKINADA</h2>
+    <div class="cards">
+        <div class="card"><img src="images/MELAS.jpg" alt="Melas"><p>Melas</p></div>
+        <div class="card"><img src="images/BIRYANI.jpg" alt="Biryani"><p>Biryani</p></div>
+        <div class="card"><img src="images/MILKSHAKES.jpg" alt="Milkshakes"><p>Milkshakes</p></div>
+        <div class="card"><img src="images/straters.jpg" alt="Starters"><p>Starters</p></div>
+        <div class="card"><img src="images/pizza.jpg" alt="Pizza"><p>Pizza</p></div>
+        <div class="card"><img src="images/plain rice with sambar.jpg" alt="Plain Rice with Sambar"><p>Plain Rice & Sambar</p></div>
+        <div class="card"><img src="images/panner curry.jpg" alt="Paneer Curry"><p>Paneer Curry</p></div>
+        <div class="card"><img src="images/Hyderabadi Biryan.jpg" alt="Hyderabadi Biryani"><p>Hyderabadi Biryani</p></div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Restaurants in KAKINADA</h2>
+
+    <div class="cards">
+        <div class="card" data-name="andhara meals" onclick="openRestaurant('Andhara Meals')">
+            <img src="images/andhara meals.jpg">
+            <h3>Andhara Meals</h3>
+            <h4>50% OFF UPTO 130</h4>
+            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Andhara Meals')">⭐ Rate</button>
+        </div>
+
+        <div class="card" data-name="royal biryani house" onclick="openRestaurant('Royal Biryani House')">
+            <img src="images/royal biryani.jpg">
+            <h3>Royal Biryani House</h3>
+            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Royal Biryani House')">⭐ Rate</button>
+        </div>
+
+        <div class="card" data-name="bahai hotel" onclick="openRestaurant('Bahai Hotel')">
+            <img src="images/biryani1.jpg">
+            <h3>Bahai Hotel</h3>
+            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Bahai Hotel')">⭐ Rate</button>
+        </div>
+
+        <div class="card" data-name="sri sai tiffin center" onclick="openRestaurant('Sri Sai Tiffin Center')">
+            <img src="images/tiffin.jpg">
+            <h3>Sri Sai Tiffin Center</h3>
+            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Sri Sai Tiffin Center')">⭐ Rate</button>
+        </div>
+
+        <div class="card" data-name="hungry man restaurant" onclick="openRestaurant('Hungry Man Restaurant')">
+            <img src="images/hungry.jpg">
+            <h3>Hungry Man Restaurant</h3>
+            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Hungry Man Restaurant')">⭐ Rate</button>
+        </div>
+
+        <div class="card" data-name="gatox natural icecreams" onclick="openRestaurant('Gatox natural Icecreams')">
+            <img src="images/ice.jpg">
+            <h3>Gatox Natural Icecreams</h3>
+            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Gatox Natural Icecreams')">⭐ Rate</button>
+        </div>
+
+    </div>
+</section>
+
+<script>
+function searchItems(){
+    let input = document.getElementById("searchInput").value.toLowerCase();
+    let cards = document.querySelectorAll(".card[data-name]");
+    cards.forEach(function(card){
+        let name = card.getAttribute("data-name").toLowerCase();
+        if(name.includes(input)){
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+
+function openRestaurant(name){
+    localStorage.setItem("resName", name);
+    window.location.href = "restaurant.html";
+}
+
+// ✅ Corrected rating path
+function goToRating(name){
+    window.location.href = "user/rating.html?name=" + encodeURIComponent(name);
+}
+</script>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Andhra Cravings</h3>
+            <p>Delivering delicious food across Kakinada with love and quality service.</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact Us</h3>
+            <p>📞 +91 98765 43210</p>
+            <p>📧 support@andhracravings.com</p>
+            <p>📍 Kakinada, Andhra Pradesh</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <p><a href="index.html">Home</a></p>
+            <p><a href="login.html">Login</a></p>
+            <p><a href="signup.html">Signup</a></p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Andhra Cravings | All Rights Reserved
+    </div>
+</footer>
+</body>
+</html>

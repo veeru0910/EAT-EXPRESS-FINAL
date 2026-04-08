@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Rate Food Items</title>
+
+<style>
+body{
+    font-family:Arial;
+    margin:0;
+    background:#1E1E1E;
+    color:white;
+}
+
+.header{
+    background:orange;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+    color:black;
+}
+
+.rating-container{
+    padding:20px;
+}
+
+.rating-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    color:black;
+    padding:15px;
+    margin-bottom:15px;
+    border-radius:8px;
+}
+
+.item-details h3{
+    margin:0;
+}
+
+.item-details p{
+    margin:5px 0;
+}
+
+.item-image img{
+    width:100px;
+    height:80px;
+    border-radius:8px;
+    object-fit:cover;
+}
+
+button{
+    margin-top:5px;
+    padding:6px 15px;
+    border:none;
+    background:green;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:darkgreen;
+}
+
+.back{
+    margin:20px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header" id="restaurantName">Rate Items</div>
+
+<div class="rating-container" id="ratingContainer"></div>
+
+<div class="back">
+    <button onclick="goBack()">Back</button>
+</div>
+
+<script>
+// Get restaurant name from URL
+const urlParams = new URLSearchParams(window.location.search);
+const restaurant = urlParams.get('name') || "Restaurant";
+document.getElementById("restaurantName").innerText = "Rate Items - " + restaurant;
+
+const container = document.getElementById("ratingContainer");
+
+// MENU DATA
+let menuItems = [];
+
+if(restaurant === "Andhara Meals"){
+    menuItems = [
+        {name:"Plain Rice with Sambar", price:"₹99", image:"../images/plain rice with sambar.jpg"},
+        {name:"Ghee Rice with Dal", price:"₹129", image:"../images/dal rice.jpg"},
+        {name:"Rice with Chicken Curry", price:"₹199", image:"../images/chicken curry.jpg"},
+        {name:"Rice with Mutton Curry", price:"₹299", image:"../images/mutton curry.jpg"},
+    ];
+}
+else if(restaurant === "Bahai Hotel"){
+    menuItems = [
+        {name:"Chicken Biryani", price:"₹180", image:"../images/biryani1.jpg"},
+        {name:"Mutton Biryani", price:"₹250", image:"../images/mutton biryani.jpg"},
+        {name:"Egg Biryani", price:"₹140", image:"../images/egg biryani.jpg"},
+    ];
+}
+else if(restaurant === "Sri Sai Tiffin Center"){
+    menuItems = [
+        {name:"Idli", price:"₹30", image:"../images/idli.jpg"},
+        {name:"Dosa", price:"₹40", image:"../images/dosa1.jpg"},
+        {name:"Poori", price:"₹50", image:"../images/poori.jpg"},
+    ];
+}
+else if(restaurant === "Hungry Man Restaurant"){
+    menuItems = [
+        {name:"Full Meals", price:"₹150", image:"../images/full meals.jpg"},
+        {name:"Chicken Fry", price:"₹180", image:"../images/chicken fry.jpg"},
+        {name:"Paneer Curry", price:"₹160", image:"../images/panner curry.jpg"},
+    ];
+}
+else if(restaurant === "Royal Biryani House"){
+    menuItems = [
+        {name:"Hyderabadi Biryani", price:"₹210", image:"../images/Hyderabadi Biryan.jpg"},
+        {name:"Special Chicken Biryani", price:"₹230", image:"../images/special chicken biryani.jpg"},
+        {name:"Mutton Dum Biryani", price:"₹280", image:"../images/mutton dum biryani.jpg"},
+    ];
+}
+else if(restaurant === "Gatox Natural Icecreams"){
+    menuItems = [
+        {name:"Roasted Almond Ice Cream", price:"₹90", image:"../images/Roasted Almonds Ice Cream.jpg"},
+        {name:"Chocolate Ice Cream", price:"₹80", image:"../images/ice.jpg"},
+        {name:"Vanilla Ice Cream", price:"₹70", image:"../images/ice.jpg"},
+    ];
+}
+
+// CREATE RATING ITEMS
+menuItems.forEach(item => {
+    const div = document.createElement("div");
+    div.className = "rating-item";
+    div.innerHTML = `
+        <div class="item-details">
+            <h3>${item.name}</h3>
+            <p>${item.price}</p>
+            <label>Rating:
+                <select id="rate-${item.name}">
+                    <option value="1">1⭐</option>
+                    <option value="2">2⭐</option>
+                    <option value="3">3⭐</option>
+                    <option value="4">4⭐</option>
+                    <option value="5">5⭐</option>
+                </select>
+            </label>
+        </div>
+        <div class="item-image">
+            <img src="${item.image}">
+        </div>
+    `;
+    container.appendChild(div);
+});
+
+function goBack(){
+    window.history.back();
+}
+</script>
+
+</body>
+</html>

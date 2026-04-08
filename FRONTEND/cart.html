@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #1E1E1E;
+    color: white;
+}
+
+.header {
+    background: orange;
+    padding: 15px;
+    text-align: center;
+    color: black;
+    font-weight: bold;
+}
+
+.cart-container {
+    padding: 20px;
+}
+
+.cart-item {
+    background: white;
+    color: black;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+button {
+    padding: 6px 12px;
+    border: none;
+    background: red;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.place-btn {
+    background: green;
+    margin-top: 20px;
+}
+
+.total {
+    text-align: right;
+    font-size: 18px;
+    margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">Your Cart 🛒</div>
+
+<div class="cart-container" id="cartContainer"></div>
+
+<div class="total" id="total"></div>
+
+<center>
+    <button class="place-btn" onclick="placeOrder()">Place Order</button>
+</center>
+
+<script>
+
+// 🔥 CHECK LOGIN
+const token = localStorage.getItem("token");
+
+if(!token){
+    alert("Please login first");
+    window.location.href = "user/login.html";
+}
+
+// 🔥 LOAD CART
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const container = document.getElementById("cartContainer");
+let total = 0;
+
+cart.forEach(item => {
+    let price = parseInt(item.price.replace('₹',''));
+    total += price;
+
+    const div = document.createElement("div");
+    div.className = "cart-item";
+    div.innerHTML = `
+        <h3>${item.name}</h3>
+        <p>${item.price}</p>
+        <button onclick="removeItem('${item.name}')">Remove</button>
+    `;
+    container.appendChild(div);
+});
+
+document.getElementById("total").innerText = "Total: ₹" + total;
+
+// 🔥 REMOVE ITEM
+function removeItem(name){
+    cart = cart.filter(item => item.name !== name);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    location.reload();
+}
+
+// 🔥 PLACE ORDER (JWT)
+async function placeOrder(){
+
+    if(cart.length === 0){
+        alert("Cart is empty");
+        return;
+    }
+
+    const res = await fetch("http://localhost:5500/api/orders/place-order", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": token
+        },
+        body: JSON.stringify({
+            items: cart
+        })
+    });
+
+    const data = await res.json();
+
+    if(!res.ok){
+        alert(data.message);
+        return;
+    }
+
+    // ✅ Save order
+    localStorage.setItem("lastOrder", JSON.stringify(data.order));
+
+    // ✅ Clear cart
+    localStorage.removeItem("cart");
+
+    // ✅ Redirect
+    window.location.href = "order-success.html";
+}
+
+</script>
+
+</body>
+</html>

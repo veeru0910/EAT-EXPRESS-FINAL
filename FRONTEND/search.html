@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Results</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            padding: 40px;
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+        .item {
+            background: white;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .item:hover{
+            background:#ffe0cc;
+        }
+
+        .no-result{
+            text-align:center;
+            font-size:18px;
+            color:red;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Search Results</h2>
+<div id="results"></div>
+
+<script>
+
+// Get search query
+const urlParams = new URLSearchParams(window.location.search);
+const query = (urlParams.get('query') || "").toLowerCase();
+
+// Items + restaurant mapping
+const items = [
+    {name:"Meals", restaurant:"Andhara Meals"},
+    {name:"Biryani", restaurant:"Royal Biryani House"},
+    {name:"Milkshakes", restaurant:"Hungry Man Restaurant"},
+    {name:"Starters", restaurant:"Bahai Hotel"},
+    {name:"Pizza", restaurant:"Hungry Man Restaurant"}
+];
+
+const resultsDiv = document.getElementById("results");
+
+let found = false;
+
+// Show results
+items.forEach(item => {
+    if (item.name.toLowerCase().includes(query)) {
+
+        resultsDiv.innerHTML += `
+        <div class="item" onclick="openRestaurant('${item.restaurant}')">
+            <h3>${item.name}</h3>
+            <p>Available at: ${item.restaurant}</p>
+        </div>
+        `;
+
+        found = true;
+    }
+});
+
+// No result case
+if (!found) {
+    resultsDiv.innerHTML = "<p class='no-result'>No items found</p>";
+}
+
+// Open restaurant
+function openRestaurant(name){
+    localStorage.setItem("resName", name);
+    window.location.href = "restaurant.html";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Order Success</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #1E1E1E;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card */
+.success-card {
+    background: #2C2C2C;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    width: 350px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Check icon */
+.check {
+    font-size: 60px;
+    color: #00FF7F;
+    margin-bottom: 20px;
+}
+
+/* Heading */
+h1 {
+    color: #00FF7F;
+    margin-bottom: 10px;
+}
+
+/* Order info */
+.order-info {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #ccc;
+}
+
+/* Button */
+button {
+    margin-top: 25px;
+    padding: 10px 20px;
+    border: none;
+    background: orange;
+    color: black;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: darkorange;
+}
+</style>
+</head>
+
+<body>
+
+<div class="success-card">
+    <div class="check">✔</div>
+
+    <h1>Order Placed!</h1>
+
+    <p>Your food is on the way 🍔</p>
+
+    <div class="order-info" id="orderDetails"></div>
+
+    <button onclick="goHome()">Go to Home</button>
+</div>
+
+<script>
+// Get order data from localStorage
+const order = JSON.parse(localStorage.getItem("lastOrder"));
+
+if(order){
+    document.getElementById("orderDetails").innerHTML = `
+        <p><b>Order ID:</b> ${order._id || "N/A"}</p>
+        <p><b>Total:</b> ₹${order.total}</p>
+        <p>Status: Preparing 🍳</p>
+    `;
+}
+
+function goHome(){
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
