@@ -19,7 +19,7 @@ body::before{
     left:0;
     width:100%;
     height:100%;
-    background:rgba(0,0,0,0.4); /* dark overlay */
+    background:rgba(0,0,0,0.4);
     z-index:-1;
 }
 
@@ -31,6 +31,7 @@ body::before{
     padding:15px 40px;
     background:white;
     box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    position:relative;
 }
 
 .logo{
@@ -173,6 +174,7 @@ body::before{
 .rate-btn:hover{
     background:#e64a00;
 }
+
 /* FOOTER */
 .footer{
     background:#222;
@@ -218,7 +220,6 @@ body::before{
     border-top:1px solid #444;
     font-size:14px;
 }
-
 </style>
 </head>
 
@@ -227,16 +228,14 @@ body::before{
 <header class="header">
     <div class="logo">Andhra Cravings</div>
 
-    <input type="text" placeholder="Search Restaurants..." class="search" id="searchInput" onkeyup="searchItems()">
+    <input type="text" placeholder="Search Restaurants..." class="search" id="searchInput" onkeypress="checkEnter(event)">
 
     <div class="auth">
         <a href="user/login.html">Login</a>
-        
         <a href="user/signup.html">Signup</a>
-
         <a href="vendor/vendor-login.html">Vendor Login</a>
         <a href="vendor/vendor-register.html">Become a Vendor</a>
-    </div><br>
+    </div>
 
     <div class="cart-icon">
         <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
@@ -246,17 +245,12 @@ body::before{
 <!-- CATEGORY SECTION -->
 <div class="category-container">
     <div class="category-slider">
-        <div class="category"><img src="images/bonda.webp"><p>Bonda</p></div>
-        <div class="category"><img src="images/dosa1.jpg"><p>Dosa</p></div>
-        <div class="category"><img src="images/idli.jpg"><p>Idli</p></div>
-        <div class="category"><img src="images/juice.jpg"><p>Juice</p></div>
-        <div class="category"><img src="images/poha.jpg"><p>Poha</p></div>
-        <div class="category"><img src="images/desserts.jpg"><p>Desserts</p></div>
-
-        <div class="category"><img src="images/bonda.webp"><p>Bonda</p></div>
-        <div class="category"><img src="images/dosa1.jpg"><p>Dosa</p></div>
-        <div class="category"><img src="images/idli.jpg"><p>Idli</p></div>
-        <div class="category"><img src="images/juice.jpg"><p>Juice</p></div>
+        <div class="category"><img src="images/bonda.webp" alt="Bonda"><p>Bonda</p></div>
+        <div class="category"><img src="images/dosa1.jpg" alt="Dosa"><p>Dosa</p></div>
+        <div class="category"><img src="images/idli.jpg" alt="Idli"><p>Idli</p></div>
+        <div class="category"><img src="images/juice.jpg" alt="Juice"><p>Juice</p></div>
+        <div class="category"><img src="images/poha.jpg" alt="Poha"><p>Poha</p></div>
+        <div class="category"><img src="images/desserts.jpg" alt="Desserts"><p>Desserts</p></div>
     </div>
 </div>
 
@@ -268,76 +262,61 @@ body::before{
         <div class="card"><img src="images/MILKSHAKES.jpg" alt="Milkshakes"><p>Milkshakes</p></div>
         <div class="card"><img src="images/straters.jpg" alt="Starters"><p>Starters</p></div>
         <div class="card"><img src="images/pizza.jpg" alt="Pizza"><p>Pizza</p></div>
-        <div class="card"><img src="images/plain rice with sambar.jpg" alt="Plain Rice with Sambar"><p>Plain Rice & Sambar</p></div>
-        <div class="card"><img src="images/panner curry.jpg" alt="Paneer Curry"><p>Paneer Curry</p></div>
-        <div class="card"><img src="images/Hyderabadi Biryan.jpg" alt="Hyderabadi Biryani"><p>Hyderabadi Biryani</p></div>
     </div>
 </section>
 
 <section class="section">
     <h2>Restaurants in KAKINADA</h2>
-
     <div class="cards">
         <div class="card" data-name="andhara meals" onclick="openRestaurant('Andhara Meals')">
-            <img src="images/andhara meals.jpg">
+            <img src="images/andhara meals.jpg" alt="Andhara Meals">
             <h3>Andhara Meals</h3>
             <h4>50% OFF UPTO 130</h4>
             <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Andhara Meals')">⭐ Rate</button>
         </div>
-
         <div class="card" data-name="royal biryani house" onclick="openRestaurant('Royal Biryani House')">
-            <img src="images/royal biryani.jpg">
+            <img src="images/royal biryani.jpg" alt="Royal Biryani House">
             <h3>Royal Biryani House</h3>
             <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Royal Biryani House')">⭐ Rate</button>
         </div>
-
         <div class="card" data-name="bahai hotel" onclick="openRestaurant('Bahai Hotel')">
-            <img src="images/biryani1.jpg">
+            <img src="images/biryani1.jpg" alt="Bahai Hotel">
             <h3>Bahai Hotel</h3>
             <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Bahai Hotel')">⭐ Rate</button>
         </div>
-
         <div class="card" data-name="sri sai tiffin center" onclick="openRestaurant('Sri Sai Tiffin Center')">
-            <img src="images/tiffin.jpg">
+            <img src="images/tiffin.jpg" alt="Sri Sai Tiffin Center">
             <h3>Sri Sai Tiffin Center</h3>
             <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Sri Sai Tiffin Center')">⭐ Rate</button>
         </div>
-
-        <div class="card" data-name="hungry man restaurant" onclick="openRestaurant('Hungry Man Restaurant')">
-            <img src="images/hungry.jpg">
-            <h3>Hungry Man Restaurant</h3>
-            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Hungry Man Restaurant')">⭐ Rate</button>
-        </div>
-
-        <div class="card" data-name="gatox natural icecreams" onclick="openRestaurant('Gatox natural Icecreams')">
-            <img src="images/ice.jpg">
-            <h3>Gatox Natural Icecreams</h3>
-            <button class="rate-btn" onclick="event.stopPropagation(); goToRating('Gatox Natural Icecreams')">⭐ Rate</button>
-        </div>
-
     </div>
 </section>
 
 <script>
-function searchItems(){
-    let input = document.getElementById("searchInput").value.toLowerCase();
-    let cards = document.querySelectorAll(".card[data-name]");
-    cards.forEach(function(card){
-        let name = card.getAttribute("data-name").toLowerCase();
-        if(name.includes(input)){
-            card.style.display = "block";
-        } else {
-            card.style.display = "none";
+// ✅ CART COUNT
+function updateCartCount() {
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    document.getElementById("cart-count").innerText = cart.length;
+}
+updateCartCount();
+
+// SEARCH FUNCTION (Redirects to search page)
+function checkEnter(event){
+    if(event.key === "Enter"){
+        const query = document.getElementById("searchInput").value.trim();
+        if(query){
+            window.location.href = "search.html?query=" + encodeURIComponent(query);
         }
-    });
+    }
 }
 
+// OPEN RESTAURANT
 function openRestaurant(name){
     localStorage.setItem("resName", name);
     window.location.href = "restaurant.html";
 }
 
-// ✅ Corrected rating path
+// RATING
 function goToRating(name){
     window.location.href = "user/rating.html?name=" + encodeURIComponent(name);
 }
@@ -345,31 +324,27 @@ function goToRating(name){
 
 <footer class="footer">
     <div class="footer-container">
-
         <div class="footer-box">
             <h3>Andhra Cravings</h3>
             <p>Delivering delicious food across Kakinada with love and quality service.</p>
         </div>
-
         <div class="footer-box">
             <h3>Contact Us</h3>
             <p>📞 +91 98765 43210</p>
             <p>📧 support@andhracravings.com</p>
             <p>📍 Kakinada, Andhra Pradesh</p>
         </div>
-
         <div class="footer-box">
             <h3>Quick Links</h3>
             <p><a href="index.html">Home</a></p>
-            <p><a href="login.html">Login</a></p>
-            <p><a href="signup.html">Signup</a></p>
+            <p><a href="user/login.html">Login</a></p>
+            <p><a href="user/signup.html">Signup</a></p>
         </div>
-
     </div>
-
     <div class="footer-bottom">
         © 2026 Andhra Cravings | All Rights Reserved
     </div>
 </footer>
+
 </body>
 </html>

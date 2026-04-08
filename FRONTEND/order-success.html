@@ -15,7 +15,6 @@ body {
     height: 100vh;
 }
 
-/* Card */
 .success-card {
     background: #2C2C2C;
     padding: 40px;
@@ -25,27 +24,23 @@ body {
     box-shadow: 0 0 20px rgba(0,0,0,0.5);
 }
 
-/* Check icon */
 .check {
     font-size: 60px;
     color: #00FF7F;
     margin-bottom: 20px;
 }
 
-/* Heading */
 h1 {
     color: #00FF7F;
     margin-bottom: 10px;
 }
 
-/* Order info */
 .order-info {
     margin-top: 20px;
     font-size: 16px;
     color: #ccc;
 }
 
-/* Button */
 button {
     margin-top: 25px;
     padding: 10px 20px;
@@ -77,6 +72,9 @@ button:hover {
     <button onclick="goHome()">Go to Home</button>
 </div>
 
+<!-- ✅ Include BASE_URL for future API calls -->
+<script src="../config.js"></script>
+
 <script>
 // Get order data from localStorage
 const order = JSON.parse(localStorage.getItem("lastOrder"));
@@ -90,7 +88,8 @@ if(order){
 }
 
 function goHome(){
-    window.location.href = "index.html";
+    // Use BASE_URL if you redirect to deployed site later
+    window.location.href = "../index.html";
 }
 </script>
 

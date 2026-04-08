@@ -37,44 +37,46 @@ button{
 <div class="container">
     <h2>User Signup</h2>
 
-    <input type="text" id="name" placeholder="Name">
-    <input type="email" id="email" placeholder="Email">
-    <input type="password" id="password" placeholder="Password">
+    <input type="text" id="name" placeholder="Name" required>
+    <input type="email" id="email" placeholder="Email" required>
+    <input type="password" id="password" placeholder="Password" required>
 
     <button onclick="signup()">Signup</button>
 
     <p>Already have account? <a href="login.html">Login</a></p>
 </div>
 
+<!-- ✅ Load BASE_URL -->
+<script src="../config.js"></script>
+
 <script>
 async function signup(){
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
 
-    const res = await fetch("http://localhost:5500/api/users/signup", {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-            name,
-            email,
-            password
-        })
-    });
+    try {
+        const res = await fetch(`${BASE_URL}/api/users/signup`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ name, email, password })
+        });
 
-    const data = await res.json();
+        const data = await res.json();
 
-    if(res.ok){
-        alert(data.message);
-
-        // 🔥 redirect to login
-        window.location.href = "login.html";
-
-    } else {
-        alert(data.message);
+        if(res.ok){
+            alert(data.message || "Registered successfully");
+            // redirect to login
+            window.location.href = "login.html";
+        } else {
+            alert(data.message || "Signup failed. Try again.");
+        }
+    } catch(err){
+        console.error(err);
+        alert("Server not reachable. Wait a few seconds if Render free instance is cold.");
     }
 }
 </script>
